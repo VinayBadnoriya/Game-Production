@@ -1,0 +1,156 @@
+[gd_scene load_steps=2 format=3 uid://uid7]
+
+[node name="SettingsUI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.8)
+
+[node name="TitleBar" type="HBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 7
+offset_left = 20
+offset_top = 20
+offset_right = -20
+offset_bottom = -700
+
+[node name="Title" type="Label" parent="TitleBar"]
+text = "Settings"
+font_size = 32
+
+[node name="CloseButton" type="Button" parent="TitleBar"]
+text = "Close"
+custom_minimum_size = Vector2(100, 40)
+
+[node name="CategoryTabs" type="TabContainer" parent="."]
+layout_mode = 3
+anchors_preset = 3
+offset_left = 50
+offset_top = 100
+offset_right = -50
+offset_bottom = -50
+
+[node name="VideoTab" type="ScrollContainer" parent="CategoryTabs"]
+title = "Video"
+
+[node name="VideoSettings" type="VBoxContainer" parent="VideoTab"]
+
+[node name="ResolutionOption" type="OptionButton" parent="VideoSettings"]
+items = ["1280x720", "1920x1080", "2560x1440", "3840x2160"]
+
+[node name="FullscreenOption" type="CheckButton" parent="VideoSettings"]
+text = "Fullscreen"
+
+[node name="VSyncOption" type="CheckButton" parent="VideoSettings"]
+text = "V-Sync"
+
+[node name="FrameRateOption" type="OptionButton" parent="VideoSettings"]
+items = ["30", "60", "120", "144", "Unlimited"]
+
+[node name="TextureQualityOption" type="OptionButton" parent="VideoSettings"]
+items = ["Low", "Medium", "High"]
+
+[node name="ShadowQualityOption" type="OptionButton" parent="VideoSettings"]
+items = ["Low", "Medium", "High"]
+
+[node name="FOVSlider" type="HSlider" parent="VideoSettings"]
+min_value = 60
+max_value = 120
+step = 1
+
+[node name="AudioTab" type="ScrollContainer" parent="CategoryTabs"]
+title = "Audio"
+
+[node name="AudioSettings" type="VBoxContainer" parent="AudioTab"]
+
+[node name="MasterVolumeSlider" type="HSlider" parent="AudioSettings"]
+min_value = 0
+max_value = 1
+step = 0.01
+
+[node name="MusicVolumeSlider" type="HSlider" parent="AudioSettings"]
+min_value = 0
+max_value = 1
+step = 0.01
+
+[node name="SFXVolumeSlider" type="HSlider" parent="AudioSettings"]
+min_value = 0
+max_value = 1
+step = 0.01
+
+[node name="VoiceVolumeSlider" type="HSlider" parent="AudioSettings"]
+min_value = 0
+max_value = 1
+step = 0.01
+
+[node name="AmbienceVolumeSlider" type="HSlider" parent="AudioSettings"]
+min_value = 0
+max_value = 1
+step = 0.01
+
+[node name="GameplayTab" type="ScrollContainer" parent="CategoryTabs"]
+title = "Gameplay"
+
+[node name="GameplaySettings" type="VBoxContainer" parent="GameplayTab"]
+
+[node name="DifficultyOption" type="OptionButton" parent="GameplaySettings"]
+items = ["Easy", "Normal", "Hard", "Nightmare"]
+
+[node name="CombatDifficultyOption" type="OptionButton" parent="GameplaySettings"]
+items = ["Easy", "Normal", "Hard"]
+
+[node name="HorrorDifficultyOption" type="OptionButton" parent="GameplaySettings"]
+items = ["Easy", "Normal", "Hard"]
+
+[node name="AutoSaveOption" type="CheckButton" parent="GameplaySettings"]
+text = "Auto Save"
+
+[node name="ShowTutorialsOption" type="CheckButton" parent="GameplaySettings"]
+text = "Show Tutorials"
+
+[node name="AccessibilityTab" type="ScrollContainer" parent="CategoryTabs"]
+title = "Accessibility"
+
+[node name="AccessibilitySettings" type="VBoxContainer" parent="AccessibilityTab"]
+
+[node name="HorrorIntensitySlider" type="HSlider" parent="AccessibilitySettings"]
+min_value = 0
+max_value = 1
+step = 0.05
+
+[node name="JumpscareWarningOption" type="CheckButton" parent="AccessibilitySettings"]
+text = "Jumpscare Warnings"
+
+[node name="ArachnophobiaOption" type="CheckButton" parent="AccessibilitySettings"]
+text = "Arachnophobia Mode (Replace Spiders)"
+
+[node name="HighContrastOption" type="CheckButton" parent="AccessibilitySettings"]
+text = "High Contrast Mode"
+
+[node name="ColorblindOption" type="OptionButton" parent="AccessibilitySettings"]
+items = ["None", "Protanopia", "Deuteranopia", "Tritanopia"]
+
+[node name="SubtitlesOption" type="CheckButton" parent="AccessibilitySettings"]
+text = "Subtitles"
+
+[node name="SubtitleSizeSlider" type="HSlider" parent="AccessibilitySettings"]
+min_value = 0.5
+max_value = 2.0
+step = 0.1
+
+[node name="InvincibilityOption" type="CheckButton" parent="AccessibilitySettings"]
+text = "Invincibility (Accessibility)"
+
+[node name="InfiniteStaminaOption" type="CheckButton" parent="AccessibilitySettings"]
+text = "Infinite Stamina"
+
+[node name="NoSanityDrainOption" type="CheckButton" parent="AccessibilitySettings"]
+text = "No Sanity Drain"
+
+[node name="ControlsTab" type="ScrollContainer" parent="CategoryTabs"]
+title = "Controls"
+
+[node name="ControlsSettings" type="VBoxContainer" parent="ControlsTab"]

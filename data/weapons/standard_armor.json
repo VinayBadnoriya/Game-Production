@@ -1,0 +1,32 @@
+{
+  "id": "standard_armor",
+  "name": {
+    "en": "Standard Armor",
+    "hi": "मानक कवच",
+    "sa": "मानक कवचम्",
+    "ta": "மாதிரி கவசம்",
+    "bn": "মানক কবচ"
+  },
+  "type": "armor",
+  "description": {
+    "en": "Basic leather and metal armor worn by Ayodhya's soldiers.",
+    "hi": "अयोध्या के सैनिकों द्वारा पहना जाने वाला बुनियादी चमड़ा और धातु कवच।",
+    "sa": "अयोध्यायाः सैनिकैः धार्यमानं बुनियादी चर्म धातु कवचम्।",
+    "ta": "அயோத்திய வீரர்கள் அணியும் அடிப்படை தரை மற்றும் உலோக கவசம்.",
+    "bn": "অযোধ্যার সৈন্যরা পরিধান করা বেসিক চামড়া এবং ধাতুর কবচ।"
+  },
+  "defense": {
+    "physical": 25,
+    "fire": 10,
+    "divine": 5,
+    "poison": 10,
+    "psychic": 0
+  },
+  "weight": 15.0,
+  "durability": 100,
+  "set_bonus": null,
+  "upgrade_path": ["reinforced_armor", "blessed_armor"],
+  "required_level": 1,
+  "rarity": "common",
+  "icon": "res://assets/ui/icons/standard_armor.png"
+}

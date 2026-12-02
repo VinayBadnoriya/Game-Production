@@ -1,0 +1,30 @@
+{
+  "id": "dialogue_act1_bridge_complete",
+  "speaker": "narrator",
+  "portrait": "res://assets/portraits/narrator.png",
+  "lines": [
+    {
+      "text": {
+        "en": "The bridge is complete. Rama's army crosses the ocean, stepping onto Lanka's shores.",
+        "hi": "सेतु पूरा हुआ। राम की सेना महासागर पार करती है, लंका के तट पर कदम रखती है।",
+        "sa": "सेतुः पूर्णम्। रामस्य सेना सागरं समीहते, लङ्कातीरं स्पृशति।",
+        "ta": "பாலம் முடிந்தது. இராமன் படை கடலை கடந்து, லங்காவின் கரையில் அடிக்கிறது.",
+        "bn": "সেতুটি সম্পূর্ণ। রামের সেনা সমুদ্র পার করে, লঙ্কার কিনারে পা রাখে।"
+      },
+      "voice": "res://assets/voices/narrator_bridge_complete_1.ogg",
+      "duration": 5.0
+    },
+    {
+      "text": {
+        "en": "But the real battle has only just begun. Ravana's forces await within the city walls.",
+        "hi": "लेकिन असली लड़ाई अभी शुरू हुई है। रावण की सेना शहर की दीवारों के भीतर इंतजार कर रही है।",
+        "sa": "तु वास्तविकं युद्धम् एव आरभ्यते। रावणस्य सेना नगरप्राकारेभ्यः आन्तरे प्रतीक्षते।",
+        "ta": "ஆனால் உண்மையான போர் ஏற்ற kazhudhu துவங்கியுள்ளது. இராவணன் படை நகரγγருள் காத்திருக்கிறது.",
+        "bn": "কিন্তু আসল যুদ্ধ এখনও শুরু হয়েছে। রাবণের সেনা শহরের প্রাচীরের ভিতরে অপেক্ষা করছে।"
+      },
+      "voice": "res://assets/voices/narrator_bridge_complete_2.ogg",
+      "duration": 4.5
+    }
+  ],
+  "choices": []
+}

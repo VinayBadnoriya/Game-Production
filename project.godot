@@ -1,0 +1,104 @@
+[application]
+
+config/name="Mythological Horror: Lanka War"
+config/icon="res://assets/ui/icon.png"
+config/main_scene="res://scenes/ui/main_menu.tscn"
+config/featured_image="res://assets/ui/featured.png"
+
+run/main_scene="res://scenes/ui/main_menu.tscn"
+run/low_processor_usage_mode=true
+run/low_processor_usage_sleep_usec=6900
+
+[autoload]
+
+GameManager="*res://scripts/core/game_manager.gd"
+AudioManager="*res://scripts/audio/audio_manager.gd"
+SaveSystem="*res://scripts/core/save_system.gd"
+HorrorDirector="*res://scripts/horror/horror_director.gd"
+MythologyDatabase="*res://scripts/core/mythology_database.gd"
+SettingsManager="*res://scripts/ui/settings_manager.gd"
+LocalizationManager="*res://scripts/localization/localization_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/size/fullscreen=false
+window/size/borderless=false
+window/per_pixel_transparency/allowed=false
+window/per_pixel_transparency/enabled=false
+rendering/vsync_mode=1
+rendering/frame_rate_limit=60
+
+[rendering]
+
+rendering/renderer/rendering_method="forward_plus"
+rendering/quality/reflection/probe/atlas_size=2048
+rendering/quality/shadow_atlas/size=4096
+rendering/quality/shadow_atlas/quadrant_subdiv_1=16
+rendering/quality/shadow_atlas/quadrant_subdiv_2=8
+rendering/quality/shadow_atlas/quadrant_subdiv_3=4
+rendering/quality/shadow_atlas/quadrant_subdiv_4=4
+rendering/environment/defaults/default_clear_color=Color(0.02, 0.02, 0.03, 1)
+rendering/lights_and_shadows/use_physical_light_units=true
+rendering/lights_and_shadows/use_contact_shadows=true
+
+[physics]
+
+physics/3d/physics_tick_time=0.016666666666666666
+physics/3d/solver_iterations=8
+physics/common/enable_pause_aware_picking=true
+
+[input]
+
+input_map/action_move_up={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 87, "physical_keycode": 87}, {"type": "JoyAxis", "axis": 1, "axis_value": -1.0}]}
+input_map/action_move_down={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 83, "physical_keycode": 83}, {"type": "JoyAxis", "axis": 1, "axis_value": 1.0}]}
+input_map/action_move_left={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 65, "physical_keycode": 65}, {"type": "JoyAxis", "axis": 0, "axis_value": -1.0}]}
+input_map/action_move_right={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 68, "physical_keycode": 68}, {"type": "JoyAxis", "axis": 0, "axis_value": 1.0}]}
+input_map/action_dodge={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 32, "physical_keycode": 32}, {"type": "JoyButton", "button": 1}]}
+input_map/action_sprint={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 16, "physical_keycode": 16}, {"type": "JoyButton", "button": 10}]}
+input_map/action_light_attack={"deadzone": 0.5, "events": [{"type": "MouseButton", "button_index": 1}, {"type": "JoyButton", "button": 0}]}
+input_map/action_heavy_attack={"deadzone": 0.5, "events": [{"type": "MouseButton", "button_index": 3}, {"type": "JoyButton", "button": 2}]}
+input_map/action_parry={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 81, "physical_keycode": 81}, {"type": "JoyButton", "button": 4}]}
+input_map/action_block={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 70, "physical_keycode": 70}, {"type": "JoyButton", "button": 5}]}
+input_map/action_astra_1={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 49, "physical_keycode": 49}, {"type": "JoyButton", "button": 12}]}
+input_map/action_astra_2={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 50, "physical_keycode": 50}, {"type": "JoyButton", "button": 13}]}
+input_map/action_astra_3={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 51, "physical_keycode": 51}, {"type": "JoyButton", "button": 14}]}
+input_map/action_astra_4={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 52, "physical_keycode": 52}, {"type": "JoyButton", "button": 15}]}
+input_map/action_interact={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 69, "physical_keycode": 69}, {"type": "JoyButton", "button": 3}]}
+input_map/action_jump={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 32, "physical_keycode": 32}, {"type": "JoyButton", "button": 1}]}
+input_map/action_crouch={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 17, "physical_keycode": 17}, {"type": "JoyButton", "button": 9}]}
+input_map/action_camera_orbit={"deadzone": 0.5, "events": [{"type": "MouseMotion", "button_mask": 4}, {"type": "JoyAxis", "axis": 2, "axis_value": 1.0}, {"type": "JoyAxis", "axis": 3, "axis_value": 1.0}]}
+input_map/ui_up={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 87, "physical_keycode": 87}, {"type": "JoyAxis", "axis": 1, "axis_value": -1.0}]}
+input_map/ui_down={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 83, "physical_keycode": 83}, {"type": "JoyAxis", "axis": 1, "axis_value": 1.0}]}
+input_map/ui_left={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 65, "physical_keycode": 65}, {"type": "JoyAxis", "axis": 0, "axis_value": -1.0}]}
+input_map/ui_right={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 68, "physical_keycode": 68}, {"type": "JoyAxis", "axis": 0, "axis_value": 1.0}]}
+input_map/ui_select={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 32, "physical_keycode": 32}, {"type": "JoyButton", "button": 0}]}
+input_map/ui_cancel={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 27, "physical_keycode": 27}, {"type": "JoyButton", "button": 1}]}
+input_map/ui_page_up={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 49, "physical_keycode": 49}]}
+input_map/ui_page_down={"deadzone": 0.5, "events": [{"type": "Key", "keycode": 50, "physical_keycode": 50}]}
+
+[gui]
+
+gui/common/default_scroll_deadzone=0
+gui/theme/custom_font="res://assets/fonts/NotoSans-Regular.ttf"
+gui/theme/custom_font_size=16
+
+[locale]
+
+locale/fallback="en"
+locale/test="en"
+
+[network]
+
+network/limits/packet_peer/max_buffer_pools=1024
+network/limits/packet_peer/max_buffer_pool_size=1048576
+
+[editor]
+
+editor/main_run_args=""
+editor/debugger/remote_host=""
+editor/debugger/remote_port=6007
+editor/debugger/deploy/remote_host=""
+editor/debugger/deploy/remote_port=6007

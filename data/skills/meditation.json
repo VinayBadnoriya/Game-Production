@@ -1,0 +1,27 @@
+{
+  "id": "meditation",
+  "name": {
+    "en": "Meditation",
+    "hi": "ध्यान",
+    "sa": "ध्यानम्",
+    "ta": "தியானம்",
+    "bn": "ধ্যান"
+  },
+  "branch": "yoga",
+  "tier": 1,
+  "description": {
+    "en": "Hold still to rapidly restore sanity and stamina. Grants temporary horror resistance while channeling.",
+    "hi": "स्थिर रहकर तेजी से पवित्रता और सहनशक्ति बहाल करें। चैनलिंग के दौरान अस्थायी भय प्रतिरोध देता है।",
+    "sa": "स्थिरत्वेन तीव्रं पवित्रतां सहनशक्तिं च पुनर्स्थापयति। चैनलिंगकाले भयप्रतिरोधं ददाति।",
+    "ta": "நிறுத்தứng இருங்கள் தீவிரமாக மனநிலை மற்றும் நிலைஏற்றத்தை மீட்கவும். ச্যানலிங் போது தற்காலிக அச்சமிடம் எதிர்ப்பு வழங்குகிறது.",
+    "bn": "স্থির থাকা দ্রুত শান্তি এবং স্ট্যামিনা ফিরিয়ে আনার। চ্যানেল করার সময় অস্থায়ী ভয় প্রতিরোধ দেয়।"
+  },
+  "prerequisites": [],
+  "cost": 1,
+  "effects": [
+    { "type": "meditation_sanity_regen", "value": 15.0 },
+    { "type": "meditation_stamina_regen", "value": 25.0 },
+    { "type": "meditation_horror_resistance", "value": 0.5 }
+  ],
+  "icon": "res://assets/ui/icons/meditation.png"
+}

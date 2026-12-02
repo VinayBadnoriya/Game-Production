@@ -1,0 +1,160 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.2.2
+  GODOT_CHANNEL: stable
+  EXPORT_NAME: MythologicalHorror
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      export_path: ${{ steps.export.outputs.export_path }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Godot
+        uses: firebelley/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          channel: ${{ env.GODOT_CHANNEL }}
+          export-templates: true
+
+      - name: Install GUT
+        run: |
+          mkdir -p addons
+          cd addons
+          git clone --depth 1 https://github.com/bitwes/Gut.git gut
+
+      - name: Run tests
+        run: |
+          godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+
+      - name: Security scan
+        run: |
+          # Check for eval/loadstring usage
+          if grep -r "eval\|loadstring" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test"; then
+            echo "SECURITY: eval/loadstring found in scripts!"
+            exit 1
+          fi
+          # Check for hardcoded secrets
+          if grep -r -i "password\|secret\|key\|token" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test" | grep -v "// " | grep -v "# "; then
+            echo "SECURITY: Potential hardcoded secrets found!"
+            exit 1
+          fi
+
+      - name: Export Web
+        id: export
+        uses: firebelley/godot-export@v6
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+          export_name: Web
+          export_path: exports/web/${{ env.EXPORT_NAME }}.zip
+
+      - name: Unzip export
+        run: |
+          cd exports/web
+          unzip -o ${{ env.EXPORT_NAME }}.zip -d .
+          ls -la
+
+      - name: Verify export
+        run: |
+          # Check for required files
+          test -f exports/web/index.html || (echo "Missing index.html" && exit 1)
+          test -f exports/web/${{ env.EXPORT_NAME }}.js || (echo "Missing JS file" && exit 1)
+          test -f exports/web/${{ env.EXPORT_NAME }}.wasm || (echo "Missing WASM file" && exit 1)
+          echo "Export verified successfully"
+
+      - name: Upload export artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-export
+          path: exports/web/
+          retention-days: 7
+
+  deploy-preview:
+    name: Deploy Preview (PRs)
+    needs: build-and-test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download export artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: web-export
+          path: ./web-export
+
+      - name: Deploy to Cloudflare Pages Preview
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: mythological-horror
+          directory: ./web-export
+          branch: preview-${{ github.event.pull_request.number }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-production:
+    name: Deploy Production (main branch)
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - name: Download export artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: web-export
+          path: ./web-export
+
+      - name: Deploy to Cloudflare Pages Production
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: mythological-horror
+          directory: ./web-export
+          branch: main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-develop:
+    name: Deploy Develop (develop branch)
+    needs: build-and-test
+    if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: staging
+    steps:
+      - name: Download export artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: web-export
+          path: ./web-export
+
+      - name: Deploy to Cloudflare Pages Staging
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: mythological-horror
+          directory: ./web-export
+          branch: develop
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}

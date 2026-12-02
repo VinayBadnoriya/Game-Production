@@ -1,0 +1,26 @@
+{
+  "id": "combo_finisher",
+  "name": {
+    "en": "Combo Finisher",
+    "hi": "कॉम्बो फिनिशर",
+    "sa": "कॉम्बो फिनिशर्",
+    "ta": "கம்போ ഫினிஷர்",
+    "bn": "কম্বো ফিনিশার"
+  },
+  "branch": "kshatra",
+  "tier": 2,
+  "description": {
+    "en": "Final hit of a combo deals 50% more damage and has 25% chance to apply a random debuff.",
+    "hi": "कॉम्बो का अंतिम हिट 50% अधिक नुकसान करता है और 25% मौका एक रैंडम डेबफ लगाने का।",
+    "sa": "कॉम्बो अंतिमप्रहारः ५०% अधिकं क्षतिं करोति २५% अवसरेण रैंडम डेबफं आरोपयति।",
+    "ta": "கம்போ ஏற்றி கடைசி தாக்குதல் 50% அதிக சேதத்த際בירானை கொடுக்கிறது மற்றும் 25% வாய்ப்பில் случайिक தீமை அமைக்கிறது.",
+    "bn": "কম্বোর শেষ হিট ৫০% বেশি ক্ষতি করে এবং ২৫% সুযোগ একটি র‍্যান্ডম ডিবাফ লাগাতে।"
+  },
+  "prerequisites": ["whirlwind_slash"],
+  "cost": 2,
+  "effects": [
+    { "type": "combo_final_damage_mult", "value": 1.5 },
+    { "type": "combo_final_debuff_chance", "value": 0.25 }
+  ],
+  "icon": "res://assets/ui/icons/combo_finisher.png"
+}

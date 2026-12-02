@@ -1,0 +1,71 @@
+{
+  "id": "surasa",
+  "name": {
+    "en": "Surasa, Mother of Nagas",
+    "hi": "सुरसा, नागों की माता",
+    "sa": "सुरसा, नागानां माता",
+    "ta": "சுரசா, நாகங்களின் தாய்",
+    "bn": "সুরসা, নাগদের মা"
+  },
+  "lore_id": "lore_surasa",
+  "archetype": "boss",
+  "base_stats": {
+    "health": 5000,
+    "posture": 3000,
+    "stamina": 1000
+  },
+  "day_form": {
+    "mesh": "res://assets/bosses/surasa.glb",
+    "ai": "surasa_phase1",
+    "material_override": "res://materials/surasa.tres"
+  },
+  "night_form": {
+    "mesh": "res://assets/bosses/surasa_night.glb",
+    "ai": "surasa_phase1_night",
+    "stats_mult": 1.2,
+    "material_override": "res://materials/surasa_night.tres"
+  },
+  "abilities": ["venom_spit", "coil_crush", "summon_nagas", "miasma_cloud", "tail_sweep", "devour"],
+  "phases": [
+    {
+      "threshold": 1.0,
+      "name": "Phase 1: Guardian of the Sea",
+      "ai": "surasa_phase1",
+      "abilities": ["venom_spit", "coil_crush", "summon_nagas"],
+      "horror_event": "surasa_reveal"
+    },
+    {
+      "threshold": 0.6,
+      "name": "Phase 2: True Form Unleashed",
+      "ai": "surasa_phase2",
+      "abilities": ["miasma_cloud", "tail_sweep", "devour", "venom_spit"],
+      "horror_event": "surasa_transformation",
+      "stat_mult": 1.15
+    },
+    {
+      "threshold": 0.3,
+      "name": "Phase 3: Desperate Mother",
+      "ai": "surasa_phase3",
+      "abilities": ["devour", "miasma_cloud", "coil_crush", "summon_nagas", "tail_sweep"],
+      "stat_mult": 1.3
+    }
+  ],
+  "drops": [
+    { "item": "surasa_venom_sac", "chance": 1.0, "min": 1, "max": 1 },
+    { "item": "naga_scale", "chance": 1.0, "min": 5, "max": 10 },
+    { "item": "ocean_blessing", "chance": 1.0, "min": 1, "max": 1 }
+  ],
+  "horror_triggers": ["phase_transition", "devour_attack", "night_time"],
+  "resistances": {
+    "physical": 0.1,
+    "fire": -0.3,
+    "divine": 0.4,
+    "poison": 0.8,
+    "psychic": 0.2
+  },
+  "weakpoints": ["throat", "eyes", "heart"],
+  "stagger_threshold": 3000,
+  "xp_reward": 2000,
+  "boss_intro_dialogue": "dialogue_surasa_intro",
+  "boss_defeat_dialogue": "dialogue_surasa_defeat"
+}

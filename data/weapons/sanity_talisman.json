@@ -1,0 +1,30 @@
+{
+  "id": "sanity_talisman",
+  "name": {
+    "en": "Sanity Talisman",
+    "hi": "स्मृति ताबीज",
+    "sa": "स्मृति ताबीजम्",
+    "ta": "மனச்சânico தலிச்மான்",
+    "bn": "স্মৃতি তাবিজ"
+  },
+  "type": "accessory",
+  "description": {
+    "en": "Blessed by sages to protect the mind from corruption. Reduces sanity drain by 30%.",
+    "hi": "ऋषियों द्वारा आशीर्वादित मन को भ्रष्टाचार से बचाने के लिए। पवित्रता नुकसान 30% कम करता है।",
+    "sa": "ऋषिभिः आशीर्वादितं मनः संरक्षणार्थम्। पवित्रता क्षयम् ३०% अल्पीकर्ति।",
+    "ta": "முனிவர்கள் ஆசீர்வதித்து மனதை பாதுகாப்பதற்காக. மனநிலை மander 30% கிரக்கிறது.",
+    "bn": "ঋষি আশীর্বাদিত মনকে ধ্বংস থেকে রক্ষার জন্য। শান্তি ক্ষতি 30% কমায়।"
+  },
+  "stats": {
+    "sanity_regen": 2.0,
+    "sanity_drain_reduction": 0.3,
+    "horror_resistance": 0.15
+  },
+  "weight": 0.5,
+  "durability": 100,
+  "set_bonus": "sage_set",
+  "upgrade_path": ["greater_sanity_talisman", "divine_sanity_talisman"],
+  "required_level": 5,
+  "rarity": "rare",
+  "icon": "res://assets/ui/icons/sanity_talisman.png"
+}

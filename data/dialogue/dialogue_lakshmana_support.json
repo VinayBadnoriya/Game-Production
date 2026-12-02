@@ -1,0 +1,19 @@
+{
+  "id": "dialogue_lakshmana_support",
+  "speaker": "lakshmana",
+  "portrait": "res://assets/portraits/lakshmana.png",
+  "lines": [
+    {
+      "text": {
+        "en": "Brother, I will not leave your side. Let the rakshasas come; they will find no mercy from my bow.",
+        "hi": "भाई, मैं तुम्हारा साथ नहीं छोड़ूंगा। राक्षस आएं; उन्हें मेरे धनुष से कोई दया नहीं मिलेगी।",
+        "sa": "भ्रातर्, अहं तव पार्श्वं न परित्यजामि। राक्षसाः आगच्छन्तु; ते मम धनुषतः दयां न लभ्यन्ते।",
+        "ta": "சகோதரா, நான் உன் பக்கத்தை விட்டு விலக மாட்டேன். ராக்ஷசாக்கள் வந்தாலும், என் வில்லில் இருந்து அவர்களுக்கு எந்தத் தயாவும் கிடைக்காது.",
+        "bn": "ভাইয়া, আমি তোমার পাশ থেকে ছুটবো না। রাক্ষসরা আসুক; তাদের আমার ধনুষ থেকে কোনো দয়া পাবে না।"
+      },
+      "voice": "res://assets/voices/lakshmana_support_1.ogg",
+      "duration": 5.0
+    }
+  ],
+  "choices": []
+}

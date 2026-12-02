@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3 uid://uid5]
+
+[node name="SkillTreeUI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.8)
+
+[node name="TitleBar" type="HBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 7
+offset_left = 20
+offset_top = 20
+offset_right = -20
+offset_bottom = -700
+
+[node name="Title" type="Label" parent="TitleBar"]
+text = "Skill Tree"
+font_size = 32
+
+[node name="PointsLabel" type="Label" parent="TitleBar"]
+text = "Points: 0"
+font_size = 24
+
+[node name="CloseButton" type="Button" parent="TitleBar"]
+text = "Close"
+custom_minimum_size = Vector2(100, 40)
+
+[node name="BranchTabs" type="TabContainer" parent="."]
+layout_mode = 3
+anchors_preset = 3
+offset_left = 50
+offset_top = 100
+offset_right = -50
+offset_bottom = -50
+
+[node name="DharmaTab" type="ScrollContainer" parent="BranchTabs"]
+title = "Dharma (Defense)"
+
+[node name="DharmaGrid" type="GridContainer" parent="DharmaTab"]
+columns = 4
+
+[node name="KshatraTab" type="ScrollContainer" parent="BranchTabs"]
+title = "Kshatra (Offense)"
+
+[node name="KshatraGrid" type="GridContainer" parent="KshatraTab"]
+columns = 4
+
+[node name="YogaTab" type="ScrollContainer" parent="BranchTabs"]
+title = "Yoga (Spirit)"
+
+[node name="YogaGrid" type="GridContainer" parent="YogaTab"]
+columns = 4
+
+[node name="SkillDetail" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 12
+offset_left = -400
+offset_top = 100
+offset_right = -20
+offset_bottom = -100
+
+[node name="DetailTitle" type="Label" parent="SkillDetail"]
+text = "Skill Name"
+font_size = 24
+
+[node name="DetailDescription" type="Label" parent="SkillDetail"]
+text = "Description"
+font_size = 16
+autowrap_mode = 1
+
+[node name="DetailCost" type="Label" parent="SkillDetail"]
+text = "Cost: 1 Point"
+font_size = 16
+
+[node name="DetailUnlockButton" type="Button" parent="SkillDetail"]
+text = "Unlock"
+custom_minimum_size = Vector2(120, 40)

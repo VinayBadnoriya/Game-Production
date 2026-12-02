@@ -1,0 +1,38 @@
+{
+  "id": "kodanda_bow",
+  "name": {
+    "en": "Kodanda (Rama's Bow)",
+    "hi": "कोदण्ड (राम का धनुष)",
+    "sa": "कोदण्ड (रामस्य धनुष्)",
+    "ta": "கொதண்டா (ராமன் வில்லு)",
+    "bn": "কোদণ্ড (রামের ধনুষ)"
+  },
+  "type": "bow",
+  "description": {
+    "en": "Gifted by Vishvamitra. Never misses its mark when wielded by the righteous.",
+    "hi": "विश्वामित्र द्वारा भेंट किया गया। धर्मी के हाथों में कभी निशाना नहीं चूकता।",
+    "sa": "विश्वामित्रेण दत्तम्। धर्मात्मनः हस्ते न चूकति।",
+    "ta": "விஷ்வாமித்ரர் அணிவித்தது. அறப்பொருத்தவரின் கையில் ஏறவில்லை.",
+    "bn": "বিশ্বামিত্র দানকৃত। ধার্মিকের হাতে কখনো লক্ষ্য বাইরে যায় না।"
+  },
+  "damage": {
+    "physical": 45,
+    "divine": 20
+  },
+  "attack_speed": 1.2,
+  "range": 50.0,
+  "critical_chance": 0.15,
+  "critical_multiplier": 2.0,
+  "special": "penetrating_shot",
+  "special_description": {
+    "en": "Arrows pierce through multiple enemies and ignore 50% armor.",
+    "hi": "तीर कई दुश्मनों को भेदते हैं और 50% कवच को नजरअंदाज करते हैं।",
+    "sa": "ईषवः बहून् शत्रून् भिन्दन्ति कवचस्य ५०% उपेक्षयन्ति च।",
+    "ta": "அம்புகள் பல வேறிதரებს கடந்து செல்கின்றன மற்றும் 50% கவچை அக்கறையவிடுகின்றன.",
+    "bn": "তীর একাধিক শত্রুকে ওড়িয়ে যায় এবং ৫০% কবচ উপেক্ষা করে।"
+  },
+  "upgrade_path": ["kodanda_enhanced", "kodanda_divine"],
+  "required_level": 1,
+  "rarity": "legendary",
+  "icon": "res://assets/ui/icons/kodanda_bow.png"
+}

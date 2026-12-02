@@ -1,0 +1,33 @@
+# Cloudflare Pages Redirects for Mythological Horror: Lanka War
+# SPA routing - all routes serve index.html for client-side routing
+
+# API routes (if any future backend)
+/api/*  https://api.mythological-horror.game/:splat  301
+
+# Game routes - serve index.html for SPA
+/  /index.html  200
+/play  /index.html  200
+/settings  /index.html  200
+/credits  /index.html  200
+/saves/*  /index.html  200
+/act/*  /index.html  200
+
+# Asset files - pass through
+/assets/*  /assets/:splat  200
+/*.js  /:splat  200
+/*.wasm  /:splat  200
+/*.pck  /:splat  200
+/*.png  /:splat  200
+/*.jpg  /:splat  200
+/*.webp  /:splat  200
+/*.ogg  /:splat  200
+/*.mp3  /:splat  200
+/*.woff  /:splat  200
+/*.woff2  /:splat  200
+/*.ttf  /:splat  200
+/*.json  /:splat  200
+/*.webmanifest  /:splat  200
+/sw.js  /sw.js  200
+
+# Fallback for any unmatched routes
+/*  /index.html  200

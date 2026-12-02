@@ -1,0 +1,45 @@
+{
+  "id": "rakshasa_warrior",
+  "name": {
+    "en": "Rakshasa Warrior",
+    "hi": "राक्षस योद्धा",
+    "sa": "राक्षसः योद्धा",
+    "ta": "ராக்ஷச யோத்தா",
+    "bn": "রাক্ষস যোদ্ধা"
+  },
+  "lore_id": "lore_rakshasa_origin",
+  "archetype": "elite",
+  "base_stats": {
+    "health": 350,
+    "posture": 200,
+    "stamina": 180
+  },
+  "day_form": {
+    "mesh": "res://assets/enemies/rakshasa_armored.glb",
+    "ai": "heavy_soldier",
+    "material_override": "res://materials/rakshasa_day.tres"
+  },
+  "night_form": {
+    "mesh": "res://assets/enemies/rakshasa_armored_true.glb",
+    "ai": "berserker",
+    "stats_mult": 1.4,
+    "material_override": "res://materials/rakshasa_night.tres"
+  },
+  "abilities": ["heavy_cleave", "ground_slam", "shield_bash", "rage_mode"],
+  "drops": [
+    { "item": "rakshasa_fang", "chance": 0.25, "min": 1, "max": 1 },
+    { "item": "dark_essence", "chance": 0.2, "min": 1, "max": 2 },
+    { "item": "cursed_armor_fragment", "chance": 0.05, "min": 1, "max": 1 }
+  ],
+  "horror_triggers": ["player_low_health", "night_time", "ally_fallen"],
+  "resistances": {
+    "physical": 0.15,
+    "fire": -0.1,
+    "divine": 0.25,
+    "poison": 0.1,
+    "psychic": 0.1
+  },
+  "weakpoints": ["head", "exposed_back"],
+  "stagger_threshold": 200,
+  "xp_reward": 150
+}

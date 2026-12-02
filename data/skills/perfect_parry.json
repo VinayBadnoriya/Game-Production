@@ -1,0 +1,27 @@
+{
+  "id": "perfect_parry",
+  "name": {
+    "en": "Perfect Parry",
+    "hi": "पूर्ण परिहार",
+    "sa": "पूर्ण परिहारः",
+    "ta": "முக்கிய முறைப்பாடு",
+    "bn": "পরিপূর্ণ প্রতিকার"
+  },
+  "branch": "dharma",
+  "tier": 1,
+  "description": {
+    "en": "Parry window increased by 50%. Successful perfect parries restore 10 stamina and briefly slow time.",
+    "hi": "परिहार विंडो 50% बढ़ाई गई। सफल पूर्ण परिहार 10 सहनशक्ति बहाल करते हैं और संक्षेप में समय धीमा करते हैं।",
+    "sa": "परिहार विंडो ५०% वर्धिता। सफलं पूर्णपरिहारः १० सहनशक्तिं पुनर्स्थापयति कालं च अल्पं मन्दीकर्ति।",
+    "ta": "பரி விண்டோ 50% அதிகரிக்கப்பட்டது. வெற்றிகரமான முழு Пари 10 நிலைஏற்றத்த 것을 மீட்கிறது மற்றும் لفترة کوتा நேரத்தை மெதுவாக்குகிறது.",
+    "bn": "প্রতিকার উইন্ডো ৫০% বাড়ানো হয়েছে। সফল পুরো প্রতিকার ১০ স্ট্যামিনা ফিরিয়ে দেয় এবং ক্ষণিকálu সময় ধীর করে।"
+  },
+  "prerequisites": [],
+  "cost": 1,
+  "effects": [
+    { "type": "parry_window_mult", "value": 1.5 },
+    { "type": "perfect_parry_stamina_restore", "value": 10 },
+    { "type": "perfect_parry_time_slow", "duration": 0.3, "scale": 0.3 }
+  ],
+  "icon": "res://assets/ui/icons/perfect_parry.png"
+}

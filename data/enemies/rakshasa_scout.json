@@ -1,0 +1,44 @@
+{
+  "id": "rakshasa_scout",
+  "name": {
+    "en": "Rakshasa Scout",
+    "hi": "राक्षस स्काउट",
+    "sa": "राक्षसः स्काउट्",
+    "ta": "ராக்ஷச ஸ்கவுட்",
+    "bn": "রাক্ষস স্কাউট"
+  },
+  "lore_id": "lore_rakshasa_origin",
+  "archetype": "grunt",
+  "base_stats": {
+    "health": 120,
+    "posture": 80,
+    "stamina": 100
+  },
+  "day_form": {
+    "mesh": "res://assets/enemies/rakshasa_humanoid.glb",
+    "ai": "soldier_patrol",
+    "material_override": "res://materials/rakshasa_day.tres"
+  },
+  "night_form": {
+    "mesh": "res://assets/enemies/rakshasa_true.glb",
+    "ai": "stalker_ambush",
+    "stats_mult": 1.5,
+    "material_override": "res://materials/rakshasa_night.tres"
+  },
+  "abilities": ["claw_combo", "shadow_step", "terror_shriek"],
+  "drops": [
+    { "item": "rakshasa_claw", "chance": 0.35, "min": 1, "max": 2 },
+    { "item": "dark_essence", "chance": 0.1, "min": 1, "max": 1 }
+  ],
+  "horror_triggers": ["player_isolated", "player_low_sanity", "night_time"],
+  "resistances": {
+    "physical": 0.0,
+    "fire": -0.2,
+    "divine": 0.3,
+    "poison": 0.1,
+    "psychic": 0.0
+  },
+  "weakpoints": ["head", "heart"],
+  "stagger_threshold": 80,
+  "xp_reward": 50
+}

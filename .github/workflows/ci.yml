@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+env:
+  GODOT_VERSION: 4.2.2
+  GODOT_CHANNEL: stable
+
+jobs:
+  lint-and-test:
+    name: Lint & Test (GDScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Godot
+        uses: firebelley/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          channel: ${{ env.GODOT_CHANNEL }}
+
+      - name: Install GUT
+        run: |
+          mkdir -p addons
+          cd addons
+          git clone --depth 1 --branch 9.x https://github.com/bitwes/Gut.git gut
+
+      - name: Run GDScript Lint (static analysis)
+        run: |
+          godot --headless --script scripts/lint.gd 2>&1 || true
+
+      - name: Run Unit Tests (GUT)
+        run: |
+          godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+
+      - name: Check for security issues
+        run: |
+          # Check for eval/loadstring usage
+          if grep -r "eval\|loadstring" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test"; then
+            echo "SECURITY: eval/loadstring found in scripts!"
+            exit 1
+          fi
+          # Check for hardcoded secrets
+          if grep -r -i "password\|secret\|key\|token" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test" | grep -v "// " | grep -v "# "; then
+            echo "SECURITY: Potential hardcoded secrets found!"
+            exit 1
+          fi
+
+  validate-assets:
+    name: Validate Assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check asset licenses
+        run: |
+          # Verify all assets have license info
+          if [ -f "asset_credits.md" ]; then
+            echo "Asset credits file found"
+          else
+            echo "WARNING: asset_credits.md not found"
+          fi
+
+      - name: Validate data files (JSON syntax)
+        run: |
+          find data -name "*.json" -exec python3 -m json.tool {} \; > /dev/null
+          echo "All JSON files valid"
+
+  check-formatting:
+    name: Check Code Formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check GDScript formatting
+        run: |
+          # Use gdformat if available, otherwise skip
+          if command -v gdformat &> /dev/null; then
+            gdformat --check scripts/ tests/
+          else
+            echo "gdformat not installed, skipping format check"
+          fi

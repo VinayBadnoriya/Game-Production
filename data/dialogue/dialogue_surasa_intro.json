@@ -1,0 +1,30 @@
+{
+  "id": "dialogue_surasa_intro",
+  "speaker": "surasa",
+  "portrait": "res://assets/portraits/surasa.png",
+  "lines": [
+    {
+      "text": {
+        "en": "Who dares cross my domain? The ocean belongs to the Nagas!",
+        "hi": "मेरे क्षेत्र में कौन आने की हिम्मत करता है? महासागर नागों का है!",
+        "sa": "मम क्षेत्रे कः प्रविशति? सागरो नागानाम् अस्ति!",
+        "ta": "என்ulus என்ன cached? महासागर நாகரின்!",
+        "bn": "আমার এলাকায় কে ঢুকতে সাহস করে? মহাসাগর নাগদের!"
+      },
+      "voice": "res://assets/voices/surasa_intro_1.ogg",
+      "duration": 4.0
+    },
+    {
+      "text": {
+        "en": "Turn back, mortal, or become my children's feast!",
+        "hi": "वापस जाओ, नश्वर, या मेरे बच्चों का भोजन बनो!",
+        "sa": "निवर्तस्व, मृत्यमान्, अथवा मम पुत्राणां भोजनं भव!",
+        "ta": "திரும்பி போ, மனிதா, அல்லது என் குழந்தaların உணவு ஆக!",
+        "bn": "ফিরে যাও, 필멸ের, অথবা আমার বাচ্চাদের খাবার बन!"
+      },
+      "voice": "res://assets/voices/surasa_intro_2.ogg",
+      "duration": 3.5
+    }
+  ],
+  "choices": []
+}

@@ -1,0 +1,122 @@
+[gd_scene load_steps=2 format=3 uid://uid6]
+
+[node name="InventoryUI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.8)
+
+[node name="TitleBar" type="HBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 7
+offset_left = 20
+offset_top = 20
+offset_right = -20
+offset_bottom = -600
+
+[node name="Title" type="Label" parent="TitleBar"]
+text = "Inventory"
+font_size = 32
+
+[node name="GoldLabel" type="Label" parent="TitleBar"]
+text = "Gold: 0"
+font_size = 24
+
+[node name="CloseButton" type="Button" parent="TitleBar"]
+text = "Close"
+custom_minimum_size = Vector2(100, 40)
+
+[node name="EquipmentPanel" type="VBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 5
+offset_left = 20
+offset_top = 100
+offset_right = -20
+offset_bottom = -100
+
+[node name="EquipmentSlots" type="GridContainer" parent="EquipmentPanel"]
+columns = 1
+
+[node name="BowSlot" type="ItemSlot" parent="EquipmentSlots"]
+slot_type = "bow"
+
+[node name="ArmorSlot" type="ItemSlot" parent="EquipmentSlots"]
+slot_type = "armor"
+
+[node name="AccessorySlot" type="ItemSlot" parent="EquipmentSlots"]
+slot_type = "accessory"
+
+[node name="InventoryGrid" type="GridContainer" parent="."]
+layout_mode = 3
+anchors_preset = 12
+offset_left = -600
+offset_top = 100
+offset_right = -20
+offset_bottom = -20
+columns = 8
+
+[node name="ItemDetail" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 12
+offset_left = -400
+offset_top = 100
+offset_right = -20
+offset_bottom = -100
+
+[node name="DetailTitle" type="Label" parent="ItemDetail"]
+text = "Item Name"
+font_size = 24
+
+[node name="DetailDescription" type="Label" parent="ItemDetail"]
+text = "Description"
+font_size = 16
+autowrap_mode = 1
+
+[node name="DetailStats" type="Label" parent="ItemDetail"]
+text = "Stats"
+font_size = 14
+
+[node name="DetailActions" type="HBoxContainer" parent="ItemDetail"]
+layout_mode = 3
+anchors_preset = 8
+offset_left = 20
+offset_top = -60
+offset_right = -20
+offset_bottom = -20
+
+[node name="EquipButton" type="Button" parent="DetailActions"]
+text = "Equip"
+custom_minimum_size = Vector2(100, 40)
+
+[node name="UseButton" type="Button" parent="DetailActions"]
+text = "Use"
+custom_minimum_size = Vector2(100, 40)
+
+[node name="DropButton" type="Button" parent="DetailActions"]
+text = "Drop"
+custom_minimum_size = Vector2(100, 40)
+
+[node name="CraftingPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 10
+offset_left = 20
+offset_top = -500
+offset_right = -20
+offset_bottom = -100
+
+[node name="CraftingTitle" type="Label" parent="CraftingPanel"]
+text = "Crafting"
+font_size = 28
+
+[node name="RecipeList" type="ItemList" parent="CraftingPanel"]
+layout_mode = 3
+anchors_preset = 3
+offset_left = 10
+offset_top = 40
+offset_right = -10
+offset_bottom = -10
