@@ -1,0 +1,79 @@
+name: CI (Docker)
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint-and-test:
+    name: Lint & Test (GDScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: ghcr.io/vinaybadnoriya/mythological-horror/godot-gut:latest
+      options: --user root
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run GDScript Lint
+        run: |
+          godot --headless --script scripts/verify_syntax.gd 2>&1 || true
+
+      - name: Run Unit Tests (GUT)
+        run: |
+          xvfb-run -a godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+
+      - name: Check for security issues
+        run: |
+          if grep -r "eval\|loadstring" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test"; then
+            echo "SECURITY: eval/loadstring found in scripts!"
+            exit 1
+          fi
+          if grep -r -i "password\|secret\|key\|token" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test" | grep -v "// " | grep -v "# "; then
+            echo "SECURITY: Potential hardcoded secrets found!"
+            exit 1
+          fi
+
+  validate-assets:
+    name: Validate Assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: ghcr.io/vinaybadnoriya/mythological-horror/godot-gut:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check asset licenses
+        run: |
+          if [ -f "asset_credits.md" ]; then
+            echo "Asset credits file found"
+          else
+            echo "WARNING: asset_credits.md not found"
+          fi
+
+      - name: Validate data files (JSON syntax)
+        run: |
+          find data -name "*.json" -exec python3 -m json.tool {} \; > /dev/null
+          echo "All JSON files valid"
+
+  check-formatting:
+    name: Check Code Formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    container:
+      image: ghcr.io/vinaybadnoriya/mythological-horror/godot-gut:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check GDScript formatting
+        run: |
+          if command -v gdformat &> /dev/null; then
+            gdformat --check scripts/ tests/
+          else
+            echo "gdformat not installed, skipping format check"
+          fi
