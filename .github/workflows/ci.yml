@@ -22,7 +22,7 @@ jobs:
           submodules: recursive
 
       - name: Setup Godot
-        uses: firebelley/setup-godot@v2
+        uses: godotengine/setup-godot@v2
         with:
           version: ${{ env.GODOT_VERSION }}
           channel: ${{ env.GODOT_CHANNEL }}

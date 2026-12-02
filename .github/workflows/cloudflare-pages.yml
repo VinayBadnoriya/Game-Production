@@ -30,7 +30,7 @@ jobs:
           submodules: recursive
 
       - name: Setup Godot
-        uses: firebelley/setup-godot@v2
+        uses: godotengine/setup-godot@v2
         with:
           version: ${{ env.GODOT_VERSION }}
           channel: ${{ env.GODOT_CHANNEL }}
@@ -61,7 +61,7 @@ jobs:
 
       - name: Export Web
         id: export
-        uses: firebelley/godot-export@v6
+        uses: godotengine/godot-export@v2
         with:
           godot_version: ${{ env.GODOT_VERSION }}
           export_name: Web
