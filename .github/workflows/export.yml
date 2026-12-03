@@ -2,6 +2,7 @@ name: Export Builds
 
 on:
   push:
+    branches: [main, develop]
     tags:
       - 'v*'
   workflow_dispatch:
@@ -88,6 +89,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Install Godot
         run: |
@@ -135,6 +138,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Install Godot
         run: |
@@ -181,6 +186,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Install Godot
         run: |
@@ -217,131 +224,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.EXPORT_NAME }}-macos
-          path: exports/macos/
-          retention-days: 30
-
-  export-android:
-    name: Export Android
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Godot
-        run: |
-          GODOT_URL="https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_linux.x86_64.zip"
-          wget -q "$GODOT_URL" -O godot.zip
-          unzip -q godot.zip -d /tmp/godot
-          chmod +x /tmp/godot/Godot_v4.2.2-stable_linux.x86_64
-          echo "/tmp/godot" >> $GITHUB_PATH
-          ln -sf /tmp/godot/Godot_v4.2.2-stable_linux.x86_64 /usr/local/bin/godot
-
-      - name: Install Export Templates
-        run: |
-          TEMPLATE_URL="https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_export_templates.tpz"
-          wget -q "$TEMPLATE_URL" -O /tmp/export_templates.tpz
-          mkdir -p ~/.local/share/godot/export_templates/4.2.2.stable
-          unzip -q /tmp/export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.2.stable
-
-      - name: Setup JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Install Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: 34
-          ndk-version: r26c
-          cmdline-tools-version: latest
-
-      - name: Install GUT
-        run: |
-          mkdir -p addons
-          cd addons
-          git clone --depth 1 https://github.com/bitwes/Gut.git gut
-
-      - name: Run tests before export
-        run: |
-          godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
-
-      - name: Export Android (AAB)
-        run: |
-          mkdir -p exports/android
-          godot --headless --export-release "Android" exports/android/${{ env.EXPORT_NAME }}_Android.aab
-
-      - name: Upload Android artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.EXPORT_NAME }}-android
-          path: exports/android/
-          retention-days: 30
-
-  export-ios:
-    name: Export iOS (Xcode Project)
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Godot
-        run: |
-          GODOT_URL="https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_macos.universal.zip"
-          wget -q "$GODOT_URL" -O godot.zip
-          unzip -q godot.zip -d /tmp/godot
-          chmod +x /tmp/godot/Godot.app/Contents/MacOS/Godot
-          echo "/tmp/godot/Godot.app/Contents/MacOS" >> $GITHUB_PATH
-          ln -sf /tmp/godot/Godot.app/Contents/MacOS/Godot /usr/local/bin/godot
-
-      - name: Install Export Templates
-        run: |
-          TEMPLATE_URL="https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_export_templates.tpz"
-          wget -q "$TEMPLATE_URL" -O /tmp/export_templates.tpz
-          mkdir -p ~/Library/Application\ Support/Godot/export_templates/4.2.2.stable
-          unzip -q /tmp/export_templates.tpz -d ~/Library/Application\ Support/Godot/export_templates/4.2.2.stable
-
-      - name: Install GUT
-        run: |
-          mkdir -p addons
-          cd addons
-          git clone --depth 1 https://github.com/bitwes/Gut.git gut
-
-      - name: Run tests before export
-        run: |
-          godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
-
-      - name: Export iOS
-        run: |
-          mkdir -p exports/ios
-          godot --headless --export-release "iOS" exports/ios/${{ env.EXPORT_NAME }}_iOS.zip
-
-      - name: Upload iOS artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.EXPORT_NAME }}-ios
-          path: exports/ios/
-          retention-days: 30
-
-  create-release:
-    name: Create GitHub Release
-    needs: [export-web, export-windows, export-linux, export-macos, export-android, export-ios]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Download all artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: ./artifacts
-          merge-multiple: true
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
-        with:
-          files: ./artifacts/**
-          generate_release_notes: true
-          draft: false
-          prerelease: false
+   
