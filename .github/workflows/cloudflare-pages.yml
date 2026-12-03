@@ -93,7 +93,6 @@ jobs:
           # Copy Cloudflare static files
           cp -r ../../exports/web/_headers . 2>/dev/null || true
           cp -r ../../exports/web/_redirects . 2>/dev/null || true
-          cp -r ../../exports/web/_worker.js . 2>/dev/null || true
           cp -r ../../exports/web/manifest.webmanifest . 2>/dev/null || true
           cp -r ../../exports/web/sw.js . 2>/dev/null || true
           
