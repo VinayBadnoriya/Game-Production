@@ -1,12 +1,11 @@
 name = "mythological-horror"
 compatibility_date = "2024-12-01"
 
-# Pages asset configuration (replaces pages_build_output_dir)
+# Pages asset configuration (no binding for Pages)
 [assets]
 directory = "exports/web"
-binding = "ASSETS"
 
-# KV namespace for save sync (optional - only if using Worker for API)
+# KV namespace for save sync Worker (separate from Pages)
 [[kv_namespaces]]
 binding = "SAVE_DATA"
 id = "your-kv-namespace-id"
