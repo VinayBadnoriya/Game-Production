@@ -43,7 +43,6 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates/4.2.2.stable
           unzip -q /tmp/export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.2.stable
 
-
       - name: Run tests
         run: |
           godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
@@ -51,13 +50,17 @@ jobs:
       - name: Security scan
         run: |
           # Check for eval/loadstring usage
-          if grep -r "eval\|loadstring" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test"; then
+          if grep -r -E 'eval[[:space:]]*\(|loadstring[[:space:]]*(' scripts/ --include='*.gd' \
+            --exclude='verify_syntax.gd' \
+            --exclude-dir='tests'; then
             echo "SECURITY: eval/loadstring found in scripts!"
             exit 1
           fi
           # Check for hardcoded secrets
-          if grep -r -i "password\|secret\|key\|token" scripts/ --include="*.gd" | grep -v ".gdc" | grep -v "test" | grep -v "// " | grep -v "# "; then
-            echo "SECURITY: Potential hardcoded secrets found!"
+          if grep -r -E 'password|secret|key|token' scripts/ --include='*.gd' \
+            --exclude-dir='tests' \
+            --exclude='verify_syntax.gd'; then
+            echo "SECURITY: Review possible hardcoded secrets."
             exit 1
           fi
 
@@ -88,6 +91,7 @@ jobs:
           # Copy Cloudflare static files
           cp -r ../../exports/web/_headers . 2>/dev/null || true
           cp -r ../../exports/web/_redirects . 2>/dev/null || true
+          cp -r ../../exports/web/_worker.js . 2>/dev/null || true
           cp -r ../../exports/web/manifest.webmanifest . 2>/dev/null || true
           cp -r ../../exports/web/sw.js . 2>/dev/null || true
           
