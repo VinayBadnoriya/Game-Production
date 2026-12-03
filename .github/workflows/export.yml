@@ -42,12 +42,6 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates/4.2.2.stable
           unzip -q /tmp/export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.2.stable
 
-      - name: Install GUT
-        run: |
-          mkdir -p addons
-          cd addons
-          rm -rf gut
-          git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
         run: |
@@ -110,12 +104,6 @@ jobs:
           New-Item -ItemType Directory -Force -Path $templateDir
           Expand-Archive -Path export_templates.tpz -DestinationPath $templateDir
 
-      - name: Install GUT
-        run: |
-          mkdir -p addons
-          cd addons
-          rm -rf gut
-          git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
         run: |
@@ -159,12 +147,6 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates/4.2.2.stable
           unzip -q /tmp/export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.2.stable
 
-      - name: Install GUT
-        run: |
-          mkdir -p addons
-          cd addons
-          rm -rf gut
-          git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
         run: |
@@ -208,12 +190,6 @@ jobs:
           mkdir -p ~/Library/Application\ Support/Godot/export_templates/4.2.2.stable
           unzip -q /tmp/export_templates.tpz -d ~/Library/Application\ Support/Godot/export_templates/4.2.2.stable
 
-      - name: Install GUT
-        run: |
-          mkdir -p addons
-          cd addons
-          rm -rf gut
-          git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
         run: |
