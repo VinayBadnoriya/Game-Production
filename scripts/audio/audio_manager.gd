@@ -21,14 +21,14 @@ var _ambience_layers: Dictionary = {
 	"music": {"stream": null, "volume": 0.0, "target_volume": 0.0}
 }
 var _horror_director: HorrorDirector
-var _settings: SettingsManager
+var _settings: SettingsManagerNode
 
 func _enter_tree():
 	_instance = self
 
 func _ready():
 	_horror_director = HorrorDirector.get_instance()
-	_settings = SettingsManager.get_instance()
+	_settings = SettingsManagerNode.get_instance()
 	
 	_setup_music_player()
 	_setup_ambience_players()
@@ -63,11 +63,11 @@ func _on_setting_changed(key: String, value: Variant):
 		_apply_audio_settings()
 
 func _apply_audio_settings():
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), SettingsManager.linear_to_db(_settings.get_setting("audio/master_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), SettingsManager.linear_to_db(_settings.get("audio/music_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), SettingsManager.linear_to_db(_settings.get("audio/sfx_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), SettingsManager.linear_to_db(_settings.get("audio/voice_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambience"), SettingsManager.linear_to_db(_settings.get("audio/ambience_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), SettingsManagerNode.linear_to_db(_settings.get_setting("audio/master_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), SettingsManagerNode.linear_to_db(_settings.get("audio/music_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), SettingsManagerNode.linear_to_db(_settings.get("audio/sfx_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), SettingsManagerNode.linear_to_db(_settings.get("audio/voice_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambience"), SettingsManagerNode.linear_to_db(_settings.get("audio/ambience_volume")))
 
 func _process(delta: float):
 	_update_music_crossfade(delta)
@@ -76,14 +76,14 @@ func _process(delta: float):
 
 func _update_music_crossfade(delta: float):
 	_current_music_volume = lerp(_current_music_volume, _target_music_volume, _crossfade_speed * delta)
-	_music_player.volume_db = SettingsManager.linear_to_db(_current_music_volume)
+	_music_player.volume_db = SettingsManagerNode.linear_to_db(_current_music_volume)
 
 func _update_ambience_layers(delta: float):
 	for layer in _ambience_layers:
 		var data = _ambience_layers[layer]
 		data.volume = lerp(data.volume, data.target_volume, 2.0 * delta)
 		if data.player:
-			data.player.volume_db = SettingsManager.linear_to_db(data.volume)
+			data.player.volume_db = SettingsManagerNode.linear_to_db(data.volume)
 
 func _update_horror_audio(delta: float):
 	var horror_intensity = _horror_director.get_horror_intensity()
@@ -157,7 +157,7 @@ func play_sfx(sfx_id: String, position: Vector3 = Vector3.ZERO, volume: float = 
 	
 	player.global_position = position
 	player.stream = stream
-	player.volume_db = SettingsManager.linear_to_db(volume * _settings.get("audio/sfx_volume"))
+	player.volume_db = SettingsManagerNode.linear_to_db(volume * _settings.get("audio/sfx_volume"))
 	player.pitch_scale = pitch
 	player.play()
 
