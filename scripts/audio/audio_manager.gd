@@ -64,10 +64,10 @@ func _on_setting_changed(key: String, value: Variant):
 
 func _apply_audio_settings():
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), SettingsManagerNode.linear_to_db(_settings.get_setting("audio/master_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), SettingsManagerNode.linear_to_db(_settings.get("audio/music_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), SettingsManagerNode.linear_to_db(_settings.get("audio/sfx_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), SettingsManagerNode.linear_to_db(_settings.get("audio/voice_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambience"), SettingsManagerNode.linear_to_db(_settings.get("audio/ambience_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), SettingsManagerNode.linear_to_db(_settings.get_setting("audio/music_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), SettingsManagerNode.linear_to_db(_settings.get_setting("audio/sfx_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), SettingsManagerNode.linear_to_db(_settings.get_setting("audio/voice_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambience"), SettingsManagerNode.linear_to_db(_settings.get_setting("audio/ambience_volume")))
 
 func _process(delta: float):
 	_update_music_crossfade(delta)
@@ -157,7 +157,7 @@ func play_sfx(sfx_id: String, position: Vector3 = Vector3.ZERO, volume: float = 
 	
 	player.global_position = position
 	player.stream = stream
-	player.volume_db = SettingsManagerNode.linear_to_db(volume * _settings.get("audio/sfx_volume"))
+	player.volume_db = SettingsManagerNode.linear_to_db(volume * _settings.get_setting("audio/sfx_volume"))
 	player.pitch_scale = pitch
 	player.play()
 
