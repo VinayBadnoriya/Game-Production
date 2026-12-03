@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p addons
           cd addons
-          rm -rf addons/gut
+          rm -rf gut
           git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
@@ -114,7 +114,7 @@ jobs:
         run: |
           mkdir -p addons
           cd addons
-          rm -rf addons/gut
+          rm -rf gut
           git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
@@ -163,7 +163,7 @@ jobs:
         run: |
           mkdir -p addons
           cd addons
-          rm -rf addons/gut
+          rm -rf gut
           git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
@@ -212,7 +212,7 @@ jobs:
         run: |
           mkdir -p addons
           cd addons
-          rm -rf addons/gut
+          rm -rf gut
           git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests before export
