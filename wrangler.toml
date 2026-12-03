@@ -1,13 +1,12 @@
 name = "mythological-horror"
 compatibility_date = "2024-12-01"
-pages_build_output_dir = "exports/web"
 
-[build]
-command = "echo 'Using pre-built export from GitHub Actions'"
+# Pages asset configuration (replaces pages_build_output_dir)
+[assets]
+directory = "exports/web"
+binding = "ASSETS"
 
-[env]
-ENVIRONMENT = "production"
-
+# KV namespace for save sync (optional - only if using Worker for API)
 [[kv_namespaces]]
 binding = "SAVE_DATA"
 id = "your-kv-namespace-id"
