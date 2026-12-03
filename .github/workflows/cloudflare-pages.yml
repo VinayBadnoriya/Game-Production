@@ -46,7 +46,7 @@ jobs:
 
       - name: Run tests
         run: |
-          godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+          godot --headless -s addons/gut/addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 
       - name: Security scan
         run: |
