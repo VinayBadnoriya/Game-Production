@@ -1,9 +1,9 @@
-class_name LocalizationManager
+class_name LocalizationManagerImpl
 extends Node
 
 signal locale_changed(locale: String)
 
-static var _instance: LocalizationManager
+static var _instance: LocalizationManagerImpl
 
 var _current_locale: String = "en"
 var _locales: Array[String] = ["en", "hi", "sa", "ta", "bn"]
@@ -28,7 +28,7 @@ func _load_translations():
 	# For now, use CSV or JSON from data/dialogue and data/lore
 	pass
 
-static func get_instance() -> LocalizationManager:
+static func get_instance() -> LocalizationManagerImpl:
 	return _instance
 
 func set_locale(locale: String) -> bool:
@@ -45,7 +45,7 @@ func set_locale(locale: String) -> bool:
 		var theme = Theme.new()
 		theme.set_default_font(font)
 		# Apply to all Control nodes would need a more complex system
-	
+
 	locale_changed.emit(locale)
 	return true
 
@@ -55,7 +55,7 @@ func get_locale() -> String:
 func get_available_locales() -> Array[String]:
 	return _locales.duplicate()
 
-func tr(key: String, locale: String = "") -> String:
+func translate(key: String, locale: String = "") -> String:
 	var target_locale = locale if locale != "" else _current_locale
 	
 	# Check translations cache
@@ -72,15 +72,15 @@ func tr(key: String, locale: String = "") -> String:
 	# Fallback to key
 	return key
 
-func tr_plural(key: String, count: int, locale: String = "") -> String:
+func translate_plural(key: String, count: int, locale: String = "") -> String:
 	var target_locale = locale if locale != "" else _current_locale
 	
 	# Simple plural rules (would be more complex in practice)
 	var plural_key = key + (".plural" if count != 1 else "")
-	return tr(plural_key, target_locale)
+	return translate(plural_key, target_locale)
 
-func tr_format(key: String, args: Array[Variant], locale: String = "") -> String:
-	var text = tr(key, locale)
+func translate_format(key: String, args: Array[Variant], locale: String = "") -> String:
+	var text = translate(key, locale)
 	for i in range(args.size()):
 		text = text.replace("{%d}" % i, str(args[i]))
 	return text

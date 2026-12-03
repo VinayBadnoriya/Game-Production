@@ -30,7 +30,7 @@ func _ready():
 	_mythology_db = MythologyDatabase.get_instance()
 	_audio_manager = AudioManager.get_instance()
 	_settings = SettingsManager.get_instance()
-	_localization = LocalizationManager.get_instance()
+	_localization = LocalizationManagerImpl.get_instance()
 
 func _process(delta: float):
 	if not is_paused and not is_new_game:
@@ -267,4 +267,4 @@ var _horror_director: HorrorDirector
 var _mythology_db: MythologyDatabase
 var _audio_manager: AudioManager
 var _settings: SettingsManager
-var _localization: LocalizationManager
+var _localization: LocalizationManagerImpl
