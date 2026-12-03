@@ -4,7 +4,7 @@ extends Node
 signal horror_intensity_changed(intensity: float)
 signal time_of_day_changed(time: int)
 signal horror_event_triggered(event_id: String)
-script_triggered(event_id: String)
+signal script_triggered(event_id: String)
 signal sanity_threshold_crossed(threshold: int)
 
 static var _instance: HorrorDirector
