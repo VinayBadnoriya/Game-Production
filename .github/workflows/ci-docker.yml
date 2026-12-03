@@ -21,7 +21,7 @@ jobs:
       - name: Setup GUT (copy from Docker image to project)
         run: |
           # Copy GUT from Docker image location to project addons directory
-          cp -r /opt/gut addons/gut
+          cp -r /opt/gut/addons/gut addons/gut
 
       - name: Run GDScript Lint
         run: |
