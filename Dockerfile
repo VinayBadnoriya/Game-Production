@@ -26,6 +26,8 @@ RUN apt-get update && apt-get install -y \
     libpulse0 \
     libdbus-1-3 \
     libudev1 \
+    python3 \
+    python3-pip \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Godot
@@ -45,6 +47,9 @@ RUN wget -q "https://github.com/godotengine/godot/releases/download/4.2.2-stable
 RUN mkdir -p /opt/gut \
     && git clone --depth 1 https://github.com/bitwes/Gut.git /opt/gut \
     && rm -rf /opt/gut/.git
+
+# Install gdformat for code formatting
+RUN pip3 install gdformat
 
 # Set up virtual display for headless rendering
 ENV DISPLAY=:99
