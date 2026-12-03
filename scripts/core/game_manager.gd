@@ -140,19 +140,19 @@ func toggle_pause():
 	is_paused = not is_paused
 	if is_paused:
 		game_paused.emit()
-		_get_tree().paused = true
+		get_tree().paused = true
 	else:
 		game_resumed.emit()
-		_get_tree().paused = false
+		get_tree().paused = false
 
 func return_to_main_menu():
 	_save_system.save_current_session()
 	quit_to_menu.emit()
-	_get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func quit_game():
 	save_game()
-	_get_tree().quit()
+	get_tree().quit()
 
 func get_playtime_formatted() -> String:
 	var hours = int(playtime / 3600)
@@ -230,7 +230,7 @@ func _apply_progression_save_data(data: Dictionary):
 		CompanionCommands.unlock(cmd_id)
 
 func _get_player_node():
-	return _get_tree().get_first_node_in_group("player")
+	return get_tree().get_first_node_in_group("player")
 
 func _get_current_biome_id() -> String:
 	return "ocean"

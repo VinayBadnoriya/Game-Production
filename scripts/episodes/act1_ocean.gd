@@ -49,7 +49,7 @@ func start_act():
 
 func _start_bridge_building():
 	# Show bridge building UI
-	_get_tree().call_group("ui", "show_bridge_ui", true)
+	get_tree().call_group("ui", "show_bridge_ui", true)
 	
 	# Start first wave after delay
 	await get_tree().create_timer(5.0).timeout
@@ -70,7 +70,7 @@ func _start_wave(wave: int):
 		_spawn_enemy(enemy_id, spawn_point)
 	
 	# Update UI
-	_get_tree().call_group("ui", "show_wave_banner", "Wave %d / %d" % [wave, _total_waves])
+	get_tree().call_group("ui", "show_wave_banner", "Wave %d / %d" % [wave, _total_waves])
 
 func _spawn_enemy(enemy_id: String, spawn_point_name: String):
 	var spawn_point = get_tree().root.find_child(spawn_point_name, true, false)
@@ -127,18 +127,16 @@ func _on_wave_completed():
 		_on_bridge_complete()
 	else:
 		# Start next wave after delay
-		var timer = SceneTreeTimer.new()
-		timer.timeout = 8.0
-		await timer
+		await get_tree().create_timer(8.0).timeout
 		_start_wave(_current_wave + 1)
 
 func _on_bridge_complete():
-	_get_tree().call_group("ui", "show_bridge_ui", false)
-	_get_tree().call_group("ui", "show_cinematic", "bridge_complete")
+	get_tree().call_group("ui", "show_bridge_ui", false)
+	get_tree().call_group("ui", "show_cinematic", "bridge_complete")
 	
 	# Play dialogue - use DialogueManager if available
-	if DialogueManager.has_method("play"):
-		DialogueManager.play("dialogue_act1_bridge_complete")
+	# if DialogueManager.has_method("play"):
+	# 	DialogueManager.play("dialogue_act1_bridge_complete")
 	
 	# Trigger Surasa encounter after cinematic
 	await get_tree().create_timer(3.0).timeout
@@ -165,17 +163,15 @@ func _spawn_surasa():
 	
 	_surasa_spawned = true
 	
-	# Play boss intro dialogue
-	if DialogueManager.has_method("play"):
-		DialogueManager.play("dialogue_surasa_intro")
+	# Play boss intro dialogue - commented out as DialogueManager not implemented
+	# if DialogueManager.has_method("play"):
+	# 	DialogueManager.play("dialogue_surasa_intro")
 
 func on_surasa_defeated():
 	surasa_defeated.emit()
 	
 	# Complete act
-	var timer = SceneTreeTimer.new()
-	timer.timeout = 2.0
-	await timer
+	await get_tree().create_timer(2.0).timeout
 	
 	act_completed.emit()
 	GameManager.get_instance().complete_act(1)
