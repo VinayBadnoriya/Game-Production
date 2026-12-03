@@ -43,11 +43,6 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates/4.2.2.stable
           unzip -q /tmp/export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.2.stable
 
-      - name: Install GUT
-        run: |
-          mkdir -p addons
-          cd addons
-          git clone --depth 1 https://github.com/bitwes/Gut.git gut
 
       - name: Run tests
         run: |
