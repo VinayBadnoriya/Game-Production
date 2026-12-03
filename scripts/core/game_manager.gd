@@ -29,7 +29,7 @@ func _ready():
 	_horror_director = HorrorDirector.get_instance()
 	_mythology_db = MythologyDatabase.get_instance()
 	_audio_manager = AudioManager.get_instance()
-	_settings = SettingsManager.get_instance()
+	_settings = SettingsManagerNode.get_instance()
 	_localization = LocalizationManagerImpl.get_instance()
 
 func _process(delta: float):
@@ -266,5 +266,5 @@ var _save_system: SaveSystem
 var _horror_director: HorrorDirector
 var _mythology_db: MythologyDatabase
 var _audio_manager: AudioManager
-var _settings: SettingsManager
+var _settings: SettingsManagerNode
 var _localization: LocalizationManagerImpl
