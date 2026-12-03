@@ -1,0 +1,6 @@
+# Ignore everything except exports/web
+/*
+!/exports/web
+!/exports/web/**
+!/vercel.json
+!/.vercelignore
