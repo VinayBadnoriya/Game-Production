@@ -12,6 +12,7 @@ var _total_waves: int = 3
 var _wave_enemies: Array[Dictionary] = []
 var _surasa_spawned: bool = false
 var _bridge_segments: Array[Node3D] = []
+var _spawned_enemies: Array[Node] = []
 
 func _ready():
 	_setup_bridge_building()
@@ -61,6 +62,9 @@ func _start_wave(wave: int):
 	_current_wave = wave
 	var wave_data = _wave_enemies[wave - 1]
 	
+	# Clear previous wave enemies
+	_clear_spawned_enemies()
+	
 	# Spawn enemies
 	for i in range(wave_data.enemies.size()):
 		var enemy_id = wave_data.enemies[i]
@@ -87,17 +91,27 @@ func _spawn_enemy(enemy_id: String, spawn_point_name: String):
 	var enemy_data = MythologyDatabase.get_instance().get_enemy(enemy_id)
 	if enemy_data:
 		enemy.setup(enemy_data)
+	
+	# Track enemy for wave completion
+	_spawned_enemies.append(enemy)
+	enemy.died.connect(func(): _on_enemy_died(enemy))
+
+func _clear_spawned_enemies():
+	for enemy in _spawned_enemies:
+		if enemy and enemy.is_inside_tree():
+			enemy.queue_free()
+	_spawned_enemies.clear()
+
+func _on_enemy_died(enemy):
+	_spawned_enemies.erase(enemy)
+	_check_wave_completion()
 
 func on_enemy_defeated(enemy_id: String):
-	# Check if all enemies in current wave defeated
+	# Legacy method - kept for compatibility
 	_check_wave_completion()
 
 func _check_wave_completion():
-	# Count remaining enemies in wave
-	var remaining = 0
-	# In practice, track spawned enemies
-	
-	if remaining <= 0:
+	if _spawned_enemies.size() == 0 and _current_wave > 0:
 		_on_wave_completed()
 
 func _on_wave_completed():
