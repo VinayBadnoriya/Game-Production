@@ -126,12 +126,10 @@ func _perform_travel(from_shrine: String, to_shrine: String):
 		return
 	
 	# Fade out
-	_get_tree().call_group("ui", "fade_out", 1.0)
+	get_tree().call_group("ui", "fade_out", 1.0)
 	
 	# Wait for fade
-	var timer = SceneTreeTimer.new()
-	timer.timeout = 1.0
-	await timer
+	await get_tree().create_timer(1.0).timeout
 	
 	# Move player
 	player.global_position = to_data.position
@@ -141,7 +139,7 @@ func _perform_travel(from_shrine: String, to_shrine: String):
 	BiomeManager.get_instance().load_biome(to_data.biome)
 	
 	# Fade in
-	_get_tree().call_group("ui", "fade_in", 1.0)
+	get_tree().call_group("ui", "fade_in", 1.0)
 	
 	_traveling = false
 	travel_completed.emit(to_shrine)
