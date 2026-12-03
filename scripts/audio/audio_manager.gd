@@ -63,7 +63,7 @@ func _on_setting_changed(key: String, value: Variant):
 		_apply_audio_settings()
 
 func _apply_audio_settings():
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), SettingsManager.linear_to_db(_settings.get("audio/master_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), SettingsManager.linear_to_db(_settings.get_setting("audio/master_volume")))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), SettingsManager.linear_to_db(_settings.get("audio/music_volume")))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), SettingsManager.linear_to_db(_settings.get("audio/sfx_volume")))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), SettingsManager.linear_to_db(_settings.get("audio/voice_volume")))
@@ -197,10 +197,10 @@ func _get_free_sfx_player() -> AudioStreamPlayer3D:
 	return _sfx_pool[0]
 
 func set_master_volume(volume: float):
-	_settings.set("audio/master_volume", volume)
+	_settings.set_setting("audio/master_volume", volume)
 
 func get_master_volume() -> float:
-	return _settings.get("audio/master_volume")
+	return _settings.get_setting("audio/master_volume")
 
 static func get_instance() -> AudioManager:
 	return _instance
