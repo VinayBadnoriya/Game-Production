@@ -128,7 +128,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: mythological-horror
+          projectName: game-production
           directory: ./web-export
           branch: preview-${{ github.event.pull_request.number }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
@@ -152,7 +152,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: mythological-horror
+          projectName: game-production
           directory: ./web-export
           branch: main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
@@ -176,7 +176,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: mythological-horror
+          projectName: game-production
           directory: ./web-export
           branch: develop
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
