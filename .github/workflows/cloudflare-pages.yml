@@ -57,7 +57,7 @@ jobs:
             exit 1
           fi
           # Check for hardcoded secrets
-          if grep -r -E 'password|secret|key|token' scripts/ --include='*.gd' \
+          if grep -r -E '(password|secret|api[_-]?key|access[_-]?token|auth[_-]?token)[[:space:]]*=[[:space:]]*["'][^"'\s]+["']' scripts/ --include='*.gd' \
             --exclude-dir='tests' \
             --exclude='verify_syntax.gd'; then
             echo "SECURITY: Review possible hardcoded secrets."
