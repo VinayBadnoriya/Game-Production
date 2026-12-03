@@ -1,4 +1,4 @@
-class_name HorrorDirector
+class_name HorrorDirectorImpl
 extends Node
 
 signal horror_intensity_changed(intensity: float)
@@ -137,7 +137,7 @@ func _update_event_cooldowns(delta: float):
 		if _event_cooldowns[key] <= 0.0:
 			_event_cooldowns.erase(key)
 
-static func get_instance() -> HorrorDirector:
+static func get_instance() -> HorrorDirectorImpl:
 	return _instance
 
 func trigger_event(event_id: String):

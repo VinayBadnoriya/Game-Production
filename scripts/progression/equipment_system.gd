@@ -206,15 +206,15 @@ func upgrade_item(item_id: String) -> bool:
 	if not has_materials(upgrade_cost):
 		return false
 	
-	for item_id in upgrade_cost:
-		remove_from_inventory(item_id, upgrade_cost[item_id])
+	for material_id in upgrade_cost:
+		remove_from_inventory(material_id, upgrade_cost[material_id])
 	
 	_item_levels[item_id] = current_level + 1
 	item_upgraded.emit(item_id, current_level + 1)
 	
 	return true
 
-func _get_upgrade_cost(item_id: String, target_level: int) -> Dictionary:
+func _get_upgrade_cost(item_id_param: String, target_level: int) -> Dictionary:
 	# Return materials needed for upgrade
 	return {}
 

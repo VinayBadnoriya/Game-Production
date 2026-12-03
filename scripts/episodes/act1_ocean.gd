@@ -52,9 +52,7 @@ func _start_bridge_building():
 	_get_tree().call_group("ui", "show_bridge_ui", true)
 	
 	# Start first wave after delay
-	var timer = SceneTreeTimer.new()
-	timer.timeout = 5.0
-	await timer
+	await get_tree().create_timer(5.0).timeout
 	
 	_start_wave(1)
 
@@ -138,13 +136,12 @@ func _on_bridge_complete():
 	_get_tree().call_group("ui", "show_bridge_ui", false)
 	_get_tree().call_group("ui", "show_cinematic", "bridge_complete")
 	
-	# Play dialogue
-	DialogueSystem.play("dialogue_act1_bridge_complete")
+	# Play dialogue - use DialogueManager if available
+	if DialogueManager.has_method("play"):
+		DialogueManager.play("dialogue_act1_bridge_complete")
 	
 	# Trigger Surasa encounter after cinematic
-	var timer = SceneTreeTimer.new()
-	timer.timeout = 3.0
-	await timer
+	await get_tree().create_timer(3.0).timeout
 	
 	_spawn_surasa()
 
@@ -169,7 +166,8 @@ func _spawn_surasa():
 	_surasa_spawned = true
 	
 	# Play boss intro dialogue
-	DialogueSystem.play("dialogue_surasa_intro")
+	if DialogueManager.has_method("play"):
+		DialogueManager.play("dialogue_surasa_intro")
 
 func on_surasa_defeated():
 	surasa_defeated.emit()

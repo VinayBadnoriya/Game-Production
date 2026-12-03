@@ -6,18 +6,18 @@ extends Node
 @export var noise_shader: ShaderMaterial
 @export var hallucination_shader: ShaderMaterial
 
-var _horror_director: HorrorDirector
+var _horror_director: HorrorDirectorImpl
 var _sanity_system: SanitySystem
 var _camera: Camera3D
-var _compositor: Compositor
+var _compositor: Object
 var _vignette_intensity: float = 0.0
 var _chromatic_intensity: float = 0.0
 var _noise_intensity: float = 0.0
 var _hallucination_intensity: float = 0.0
 
 func _ready():
-	_horror_director = HorrorDirector.get_instance()
-	_sanity_system = SanitySystem.new() # Would be singleton in practice
+	_horror_director = HorrorDirectorImpl.get_instance()
+	_sanity_system = SanitySystem.get_instance()
 	_camera = get_viewport().get_camera_3d()
 	
 	# Set up compositor effects
