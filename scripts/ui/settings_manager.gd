@@ -1,10 +1,10 @@
-class_name SettingsManager
+class_name SettingsManagerNode
 extends Node
 
 signal setting_changed(key: String, value: Variant)
 signal settings_reset()
 
-static var _instance: SettingsManager
+static var _instance: SettingsManagerNode
 
 var _settings: Dictionary = {}
 var _defaults: Dictionary = {}
@@ -115,12 +115,12 @@ func save_settings():
 	if file:
 		file.store_string(JSON.stringify(_settings, "\t"))
 
-func get(key: String, default: Variant = null) -> Variant:
+func get_setting(key: String, default: Variant = null) -> Variant:
 	if _settings.has(key):
 		return _settings[key]
 	return _defaults.get(key, default)
 
-func set(key: String, value: Variant) -> bool:
+func set_setting(key: String, value: Variant) -> bool:
 	if not _defaults.has(key):
 		return false
 	
@@ -172,35 +172,35 @@ func get_all_settings() -> Dictionary:
 
 func apply_all_settings(settings: Dictionary):
 	for key in settings:
-		set(key, settings[key])
+		set_setting(key, settings[key])
 	_apply_to_engine()
 
 func _apply_to_engine():
 	# Apply video settings
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if get("video/vsync") else DisplayServer.VSYNC_DISABLED)
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if get("video/fullscreen") else DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if get_setting("video/vsync") else DisplayServer.VSYNC_DISABLED)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if get_setting("video/fullscreen") else DisplayServer.WINDOW_MODE_WINDOWED)
 	
-	var res = get("video/resolution")
+	var res = get_setting("video/resolution")
 	DisplayServer.window_set_size(res)
 	
-	Engine.max_fps = get("video/frame_rate_limit")
+	Engine.max_fps = get_setting("video/frame_rate_limit")
 	
 	# Apply audio settings
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(get("audio/master_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(get("audio/music_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(get("audio/sfx_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), linear_to_db(get("audio/voice_volume")))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambience"), linear_to_db(get("audio/ambience_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(get_setting("audio/master_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(get_setting("audio/music_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(get_setting("audio/sfx_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), linear_to_db(get_setting("audio/voice_volume")))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambience"), linear_to_db(get_setting("audio/ambience_volume")))
 	
 	# Apply horror intensity to HorrorDirector
-	HorrorDirector.get_instance().set_intensity_override(get("accessibility/horror_intensity"))
+	HorrorDirector.get_instance().set_intensity_override(get_setting("accessibility/horror_intensity"))
 	
 	# Apply accessibility
-	if get("accessibility/high_contrast"):
+	if get_setting("accessibility/high_contrast"):
 		# Enable high contrast theme
 		pass
 	
-	if get("accessibility/arachnophobia_mode"):
+	if get_setting("accessibility/arachnophobia_mode"):
 		# Swap spider models
 		pass
 
@@ -218,13 +218,13 @@ func get_category_settings(category: String) -> Dictionary:
 			result[key] = _settings[key]
 	return result
 
-static func get_instance() -> SettingsManager:
+static func get_instance() -> SettingsManagerNode:
 	return _instance
 
 func linear_to_db(linear: float) -> float:
 	if linear <= 0.0:
 		return -80.0
-	return 20.0 * log10(linear)
+	return 20.0 * (log(linear) / log(10.0))
 
 func db_to_linear(db: float) -> float:
 	return pow(10.0, db / 20.0)
