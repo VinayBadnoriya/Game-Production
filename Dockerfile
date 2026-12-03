@@ -14,6 +14,18 @@ RUN apt-get update && apt-get install -y \
     xvfb \
     libgl1-mesa-glx \
     libglib2.0-0 \
+    libfontconfig1 \
+    libxrender1 \
+    libx11-6 \
+    libxcursor1 \
+    libxi6 \
+    libxrandr2 \
+    libxss1 \
+    libxtst6 \
+    libasound2 \
+    libpulse0 \
+    libdbus-1-3 \
+    libudev1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Godot
@@ -29,7 +41,7 @@ RUN wget -q "https://github.com/godotengine/godot/releases/download/4.2.2-stable
     && unzip -q /tmp/templates.tpz -d /root/.local/share/godot/export_templates/4.2.2.stable \
     && rm /tmp/templates.tpz
 
-# Install GUT
+# Install GUT in the project's addons directory (where Godot expects it)
 RUN mkdir -p /opt/gut \
     && git clone --depth 1 https://github.com/bitwes/Gut.git /opt/gut \
     && rm -rf /opt/gut/.git

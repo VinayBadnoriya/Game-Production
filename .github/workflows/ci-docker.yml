@@ -18,6 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup GUT (copy from Docker image to project)
+        run: |
+          # Copy GUT from Docker image location to project addons directory
+          cp -r /opt/gut addons/gut
+
       - name: Run GDScript Lint
         run: |
           godot --headless --script scripts/verify_syntax.gd 2>&1 || true
